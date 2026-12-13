@@ -1,0 +1,74 @@
+<h2 class="mb-4">Gerenciamento de Reservas</h2>
+
+{{#if reservas.length}}
+  <div class="table-responsive mb-5">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Data da reserva</th>
+          <th>Participante</th>
+          <th>Espaço</th>
+          <th>Equipamento</th>
+          <th>Data de uso</th>
+          <th>Período</th>
+          <th>Quantidade</th>
+          <th>Status</th>
+          <th>Última atualização</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each reservas}}
+          <tr>
+            <td>{{this.dataCriacao}}</td>
+            <td>{{this.participanteNome}}</td>
+            <td>{{this.espacoNome}}</td>
+            <td>{{this.equipamentoNome}}</td>
+            <td>{{this.dataUso}}</td>
+            <td>{{this.periodo}}</td>
+            <td>{{this.quantidade}}</td>
+            <td>{{this.status}}</td>
+            <td>{{this.ultimaAtualizacao}}</td>
+            <td>
+              <div class="d-grid gap-1">
+                <a href="/reserva/status/{{this.id}}/PENDENTE" class="btn btn-warning btn-sm">
+                   Pendente
+                </a>
+                <a href="/reserva/status/{{this.id}}/CONFIRMADA" class="btn btn-success btn-sm">
+                   Confirmar
+                </a>
+                <a href="/reserva/status/{{this.id}}/CANCELADA" class="btn btn-danger btn-sm">
+                   Cancelar
+                </a>
+              </div>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}
+  <p class="mb-4">Não há reservas cadastradas.</p>
+{{/if}}
+
+<h3 class="mb-3">Reservas por Espaço</h3>
+<table class="table mb-4">
+  <thead>
+    <tr>
+      <th>Espaço</th>
+      <th>Quantidade de reservas</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each reservasPorEspaco}}
+      <tr>
+        <td>{{this.nome}}</td>
+        <td>{{this.quantidade}}</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<a href="/" class="btn btn-secondary">
+   Voltar
+</a>
